@@ -66,7 +66,7 @@ export async function loginUser(req,res){
 
             const token = jwt.sign(userInfo ,process.env.JWT_SECRET);
 
-            res.json({ token : token })
+            res.json({ token : token, isAdmin : user.isAdmin, isBlocked : user.isBlocked });
 
         }else{
             res.status(401).json({ message: "Invalid password" });

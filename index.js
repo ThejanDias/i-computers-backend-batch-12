@@ -6,10 +6,10 @@ import authenticateUser from './middlewares/authenticate.js'
 import productRouter from './routes/productRouter.js'
 import dns from "dns";
 import dotenv from 'dotenv'
+import cors from 'cors'
 
 dotenv.config()
 dns.setDefaultResultOrder('ipv4first');
-
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const mongoUri = process.env.MONGO_URL
@@ -22,7 +22,7 @@ mongoose.connect(mongoUri).then(
 
 
 const app = express()
-
+app.use(cors())
 app.use( express.json() )
 
 app.use(authenticateUser)
